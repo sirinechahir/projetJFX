@@ -3,6 +3,9 @@ package com.example.projetjfx;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.application.Platform;
+import java.util.List;
+import java.util.ArrayList;
+
 
 
 public class LoginController {
@@ -24,6 +27,9 @@ public class LoginController {
     }
 
     private int compteur = 0;
+    private List<String> logins = List.of("sirine", "shayma", "mohamed");
+    private List<String> passwords = List.of("mdp1", "mdp2", "mdp3");
+
 
 
     @FXML
@@ -32,8 +38,10 @@ public class LoginController {
         String login=loginField.getText();
         String password=passwordField.getText();
 
+        int index = logins.indexOf(login);
 
-        if(!password.equals("mdp")) {
+
+        if(index == -1 || !passwords.get(index).equals(password)) {
             compteur ++;
             loginText.setText("Identifiants incorrects " + compteur + "/ 3 ");
             loginText.setStyle("-fx-text-fill: red");
@@ -64,6 +72,9 @@ public class LoginController {
 
             loginField.clear();
             passwordField.clear();
+
+            compteur = 0;
+
         }
     }
 
