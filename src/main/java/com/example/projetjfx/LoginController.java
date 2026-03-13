@@ -2,6 +2,7 @@ package com.example.projetjfx;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.application.Platform;
 
 
 public class LoginController {
@@ -22,6 +23,8 @@ public class LoginController {
         logoutButton.setDisable(true);
     }
 
+    private int compteur = 0;
+
 
     @FXML
     protected void onLoginButtonClick() {
@@ -31,9 +34,22 @@ public class LoginController {
 
 
         if(!password.equals("mdp")) {
-            loginText.setText("Identifiants incorrects");
+            compteur ++;
+            loginText.setText("Identifiants incorrects " + compteur + "/ 3 ");
             loginText.setStyle("-fx-text-fill: red");
             logoutButton.setDisable(true);
+
+            if (compteur >= 3) {
+                Alert alert = new Alert(Alert.AlertType.ERROR);
+                alert.setTitle("Erreur");
+                alert.setHeaderText("Trois erreurs de connexion consécutives");
+                alert.setContentText("L'application va se fermer.");
+                alert.showAndWait();
+
+                Platform.exit();
+
+            }
+
         }else {
             loginText.setText("Veuillez saisir vos identifiants");
             loginText.setStyle("-fx-text-fill: black");
@@ -68,8 +84,6 @@ public class LoginController {
         logoutButton.setDisable(true);
 
     }
-
-
 
 
 

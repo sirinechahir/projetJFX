@@ -30,7 +30,7 @@
             <HBox.margin>
                <Insets right="5.0" />
             </HBox.margin></Button>
-         <Button fx:id="logoutButton" layoutX="225.0" layoutY="10.0" onAction="#onLogoutButtonClick" style="-fx-opacity: 100;" text="Se déconnecter">
+         <Button fx:id="logoutButton" disable="true" layoutX="225.0" layoutY="10.0" onAction="#onLogoutButtonClick"  text="Se déconnecter">
             <HBox.margin>
                <Insets />
             </HBox.margin></Button>
